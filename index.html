@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>For Pro Meet Bhaiyaa 🪢</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #ffe9c9, #e3d5ff);
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 400px;
+      padding: 35px 25px;
+      text-align: center;
+      background: rgba(255,255,255,0.75);
+      border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      backdrop-filter: blur(10px);
+      animation: appear 1s ease;
+    }
+
+    .rakhi {
+      font-size: 65px;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    h1 {
+      margin-top: 15px;
+      color: #7b3f72;
+      font-size: 28px;
+    }
+
+    p {
+      margin-top: 12px;
+      color: #555;
+      font-size: 17px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 13px 22px;
+      border: none;
+      border-radius: 25px;
+      background: #7b3f72;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    #message {
+      display: none;
+      margin-top: 25px;
+      animation: appear 0.8s ease;
+    }
+
+    .message {
+      font-size: 21px;
+      line-height: 1.7;
+      color: #5b3154;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 25px;
+      animation: fall 4s linear forwards;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="rakhi">🪢</div>
+
+    <h1>Oyee Pro Meet Bhaiyaa 👀</h1>
+
+    <p>A little Rakhi surprise for youuu 🥰</p>
+
+    <button onclick="openSurprise()">
+      Open Your Surprise 💗
+    </button>
+
+    <div id="message">
+
+      <div class="message">
+        <b>Happy Raksha Bandhan 🥰✌️</b>
+        <br><br>
+
+        Hmesha mere bhai rho 😈🤙😂
+        <br><br>
+
+        Stay happy n take care bhaiyaa 🫶
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function openSurprise() {
+
+      document.getElementById("message").style.display = "block";
+
+      for (let i = 0; i < 35; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = Math.random() > 0.5 ? "💗" : "✨";
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+          (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+    }
+
+  </script>
+
+</body>
+</html>
